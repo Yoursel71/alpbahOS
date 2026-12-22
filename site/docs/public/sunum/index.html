@@ -8,41 +8,54 @@
 <style>
   html, body { margin: 0; height: 100%; background: #061c1b; overflow: hidden; font-family: Calibri, Carlito, "Segoe UI", "Noto Sans", sans-serif; }
   #sahne { position: absolute; top: 0; left: 0; right: 0; bottom: 76px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; user-select: none; touch-action: manipulation; }
-  #sahne img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
-  #sahne img.acik { visibility: visible; }
+  #sahne img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .45s ease; }
+  #sahne img.acik { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #sahne img { transition: none; } }
   #cubuk { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; display: flex; align-items: center; justify-content: center; }
   #cubuk button, #cubuk a { box-sizing: border-box; height: 52px; min-width: 52px; margin: 0 6px; padding: 0 20px; border: 1px solid #3f6f67; border-radius: 10px; background: #0e3b3a; color: #fff; font: inherit; font-size: 19px; line-height: 50px; text-decoration: none; white-space: nowrap; cursor: pointer; }
   #cubuk button:hover, #cubuk a:hover { background: #1e6b5e; }
   #cubuk button:focus-visible, #cubuk a:focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; }
   #cubuk button:disabled { opacity: .4; cursor: default; }
   #cubuk #tam { background: #d9a441; border-color: #d9a441; color: #0b2b2a; font-weight: bold; }
-  #sayac { color: #e8f1ee; font-size: 19px; min-width: 58px; text-align: center; }
+  #sayac { color: #e8f1ee; font-size: 19px; min-width: 72px; text-align: center; }
+  #durum { position: absolute; left: 20px; color: #a9c9c0; font-size: 16px; }
+  .telefon { display: none; }
   #cik { display: none; position: absolute; top: 14px; right: 14px; height: 48px; padding: 0 18px; border: 1px solid #3f6f67; border-radius: 10px; background: #0e3b3a; color: #fff; font: inherit; font-size: 18px; opacity: .45; cursor: pointer; }
   #cik:hover, #cik:focus { opacity: 1; }
   .tamekran #cik { display: block; }
   .tamekran #sahne { bottom: 0; }
   .tamekran #cubuk { display: none; }
-  @media (max-width: 720px) { #cubuk .indir { display: none; } #cubuk button { padding: 0 14px; font-size: 17px; margin: 0 4px; } }
+  @media (max-width: 720px) { #cubuk .indir, #durum { display: none; } #cubuk .telefon { display: block; } #cubuk button { padding: 0 14px; font-size: 17px; margin: 0 4px; } }
 </style>
 </head>
 <body>
 <div id="sahne">
-  <img src="1.png" class="acik" alt="Kapak: Hz. Ebubekir’in Tebliğ Sürecindeki Rolü">
-  <img src="2.png" alt="Tebliğ sürecinde dört önemli rol üstlendi: iman etti, davet etti, destek oldu, hicret etti">
-  <img src="3.png" alt="İslamiyet’i ilk kabul eden kişilerden biridir; lakabı Sıddîk">
-  <img src="4.png" alt="Onun sayesinde Hz. Osman, Talha bin Ubeydullah ve Abdurrahman bin Avf Müslüman oldu">
-  <img src="5.png" alt="Malıyla ve canıyla İslamiyet için çalıştı">
-  <img src="6.png" alt="Hicret sırasında Peygamberimizin yanındaydı: Mekke, Sevr Mağarası, Medine">
-  <img src="7.png" alt="Sonuç: İnandı, davet etti, destek oldu">
+  <img src="1.jpg" class="acik" alt="Slayt 1: Hz. Ebubekir’in Tebliğ Sürecindeki Rolü">
+  <img src="2.jpg" alt="Slayt 2: Tebliğ, İslam’ı insanlara ulaştırmaktır">
+  <img src="3.jpg" alt="Slayt 3: Hz. Ebubekir, Mekkeli bir kumaş tüccarıydı">
+  <img src="4.jpg" alt="Slayt 4: Tebliğ sürecinde dört önemli rol üstlendi">
+  <img src="5.jpg" alt="Slayt 5: İslamiyet’i ilk kabul eden kişilerden biridir">
+  <img src="6.jpg" alt="Slayt 6: Onun sayesinde önemli isimler Müslüman oldu">
+  <img src="7.jpg" alt="Slayt 7: Canıyla destek oldu: Peygamberimizi savundu">
+  <img src="8.jpg" alt="Slayt 8: Malıyla destek oldu: Servetini bu yolda harcadı">
+  <img src="9.jpg" alt="Slayt 9: Hicret sırasında Peygamberimizin yanındaydı">
+  <img src="10.jpg" alt="Slayt 10: Halife olunca Kur’an’ı bir araya toplattı">
+  <img src="11.jpg" alt="Slayt 11: Hayatı İslam’a hizmetle geçti">
+  <img src="12.jpg" alt="Slayt 12: Sonuç: Bize dört güzel örnek bıraktı">
+  <img src="13.jpg" alt="Slayt 13: Sıra sizde: Üç soruluk mini yarışma">
+  <img src="14.jpg" alt="Slayt 14: Cevaplar">
+  <img src="15.jpg" alt="Slayt 15: Kaynakça">
 </div>
 <button id="cik" type="button">Çık</button>
 <div id="cubuk">
+  <span id="durum" role="status"></span>
   <button id="geri" type="button">Geri</button>
-  <span id="sayac" aria-live="polite">1 / 7</span>
+  <span id="sayac" aria-live="polite">1 / 15</span>
   <button id="ileri" type="button">İleri</button>
   <button id="tam" type="button">Tam ekran</button>
   <a class="indir" href="hz-ebubekir.pptx" download>PowerPoint indir</a>
   <a class="indir" href="hz-ebubekir.pdf">PDF aç</a>
+  <a class="telefon" href="metin.html">Metin</a>
 </div>
 <script>
 // Eski tahta tarayıcılarında da çalışsın diye sade JavaScript
@@ -85,6 +98,15 @@
     else if (t === 'End') goster(slaytlar.length);
     else if (t === 'f' || t === 'F') tamEkran();
   });
+  // Hepsi inince internet kesilse de sunum sürer
+  var durum = document.getElementById('durum');
+  function yuklenen() {
+    var k = 0;
+    for (var i = 0; i < slaytlar.length; i++) if (slaytlar[i].complete && slaytlar[i].naturalWidth) k++;
+    durum.textContent = k === slaytlar.length ? 'Hazır, internet gerekmez' : 'Yükleniyor: ' + k + ' / ' + slaytlar.length;
+  }
+  for (var j = 0; j < slaytlar.length; j++) slaytlar[j].addEventListener('load', yuklenen);
+  yuklenen();
   goster(n);
 })();
 </script>
