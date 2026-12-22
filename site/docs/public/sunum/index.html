@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hz. Ebubekir’in Tebliğ Sürecindeki Rolü</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #061c1b; overflow: hidden; font-family: Calibri, Carlito, "Segoe UI", "Noto Sans", sans-serif; }
+  #sahne { position: absolute; top: 0; left: 0; right: 0; bottom: 76px; cursor: pointer; -webkit-user-select: none; -moz-user-select: none; user-select: none; touch-action: manipulation; }
+  #sahne img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
+  #sahne img.acik { visibility: visible; }
+  #cubuk { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; display: flex; align-items: center; justify-content: center; }
+  #cubuk button, #cubuk a { box-sizing: border-box; height: 52px; min-width: 52px; margin: 0 6px; padding: 0 20px; border: 1px solid #3f6f67; border-radius: 10px; background: #0e3b3a; color: #fff; font: inherit; font-size: 19px; line-height: 50px; text-decoration: none; white-space: nowrap; cursor: pointer; }
+  #cubuk button:hover, #cubuk a:hover { background: #1e6b5e; }
+  #cubuk button:focus-visible, #cubuk a:focus-visible { outline: 3px solid #d9a441; outline-offset: 2px; }
+  #cubuk button:disabled { opacity: .4; cursor: default; }
+  #cubuk #tam { background: #d9a441; border-color: #d9a441; color: #0b2b2a; font-weight: bold; }
+  #sayac { color: #e8f1ee; font-size: 19px; min-width: 58px; text-align: center; }
+  .tamekran #sahne { bottom: 0; }
+  .tamekran #cubuk { display: none; }
+  @media (max-width: 720px) { #cubuk .indir { display: none; } #cubuk button { padding: 0 14px; font-size: 17px; margin: 0 4px; } }
+</style>
+</head>
+<body>
+<div id="sahne">
+  <img src="1.png" class="acik" alt="Kapak: Hz. Ebubekir’in Tebliğ Sürecindeki Rolü">
+  <img src="2.png" alt="Tebliğ sürecinde dört önemli rol üstlendi: iman etti, davet etti, destek oldu, hicret etti">
+  <img src="3.png" alt="İslamiyet’i ilk kabul eden kişilerden biridir; lakabı Sıddîk">
+  <img src="4.png" alt="Onun sayesinde Hz. Osman, Talha bin Ubeydullah ve Abdurrahman bin Avf Müslüman oldu">
+  <img src="5.png" alt="Malıyla ve canıyla İslamiyet için çalıştı">
+  <img src="6.png" alt="Hicret sırasında Peygamberimizin yanındaydı: Mekke, Sevr Mağarası, Medine">
+  <img src="7.png" alt="Sonuç: İnandı, davet etti, destek oldu">
+</div>
+<div id="cubuk">
+  <button id="geri" type="button">Geri</button>
+  <span id="sayac" aria-live="polite">1 / 7</span>
+  <button id="ileri" type="button">İleri</button>
+  <button id="tam" type="button">Tam ekran</button>
+  <a class="indir" href="hz-ebubekir.pptx" download>PowerPoint indir</a>
+  <a class="indir" href="hz-ebubekir.pdf">PDF aç</a>
+</div>
+<script>
+// Eski tahta tarayıcılarında da çalışsın diye sade JavaScript
+(function () {
+  var kok = document.documentElement, sahne = document.getElementById('sahne'), slaytlar = sahne.getElementsByTagName('img');
+  var geri = document.getElementById('geri'), ileri = document.getElementById('ileri'), sayac = document.getElementById('sayac');
+  var n = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), slaytlar.length), basX = null, kaydi = false;
+  function goster(k) {
+    if (k < 1 || k > slaytlar.length) return;
+    n = k;
+    for (var i = 0; i < slaytlar.length; i++) slaytlar[i].className = i === n - 1 ? 'acik' : '';
+    sayac.textContent = n + ' / ' + slaytlar.length;
+    geri.disabled = n === 1; ileri.disabled = n === slaytlar.length;
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + n);
+  }
+  function tamMi() { return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement; }
+  function tamEkran() {
+    var f = tamMi() ? (document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen) : (kok.requestFullscreen || kok.webkitRequestFullscreen || kok.mozRequestFullScreen);
+    if (f) f.call(tamMi() ? document : kok);
+  }
+  function degisti() { document.body.className = tamMi() ? 'tamekran' : ''; }
+  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange'].forEach(function (o) { document.addEventListener(o, degisti); });
+  geri.onclick = function () { goster(n - 1); };
+  ileri.onclick = function () { goster(n + 1); };
+  document.getElementById('tam').onclick = tamEkran;
+  // Ekranın sol üçte biri geri, kalanı ileri; parmakla kaydırma da olur
+  sahne.addEventListener('touchstart', function (e) { basX = e.touches[0].clientX; kaydi = false; });
+  sahne.addEventListener('touchend', function (e) {
+    var fark = e.changedTouches[0].clientX - basX;
+    if (Math.abs(fark) > 60) { kaydi = true; goster(fark < 0 ? n + 1 : n - 1); setTimeout(function () { kaydi = false; }, 400); }
+  });
+  sahne.addEventListener('click', function (e) { if (!kaydi) goster(e.clientX < window.innerWidth / 3 ? n - 1 : n + 1); });
+  document.addEventListener('keydown', function (e) {
+    var t = e.key, dugme = e.target && /^(BUTTON|A)$/.test(e.target.tagName);
+    if (dugme && (t === ' ' || t === 'Enter')) return;
+    if (t === 'ArrowRight' || t === 'PageDown' || t === ' ') { e.preventDefault(); goster(n + 1); }
+    else if (t === 'ArrowLeft' || t === 'PageUp') { e.preventDefault(); goster(n - 1); }
+    else if (t === 'Home') goster(1);
+    else if (t === 'End') goster(slaytlar.length);
+    else if (t === 'f' || t === 'F') tamEkran();
+  });
+  goster(n);
+})();
+</script>
+</body>
+</html>
