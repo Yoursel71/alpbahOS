@@ -17,6 +17,9 @@
   #cubuk button:disabled { opacity: .4; cursor: default; }
   #cubuk #tam { background: #d9a441; border-color: #d9a441; color: #0b2b2a; font-weight: bold; }
   #sayac { color: #e8f1ee; font-size: 19px; min-width: 58px; text-align: center; }
+  #cik { display: none; position: absolute; top: 14px; right: 14px; height: 48px; padding: 0 18px; border: 1px solid #3f6f67; border-radius: 10px; background: #0e3b3a; color: #fff; font: inherit; font-size: 18px; opacity: .45; cursor: pointer; }
+  #cik:hover, #cik:focus { opacity: 1; }
+  .tamekran #cik { display: block; }
   .tamekran #sahne { bottom: 0; }
   .tamekran #cubuk { display: none; }
   @media (max-width: 720px) { #cubuk .indir { display: none; } #cubuk button { padding: 0 14px; font-size: 17px; margin: 0 4px; } }
@@ -32,6 +35,7 @@
   <img src="6.png" alt="Hicret sırasında Peygamberimizin yanındaydı: Mekke, Sevr Mağarası, Medine">
   <img src="7.png" alt="Sonuç: İnandı, davet etti, destek oldu">
 </div>
+<button id="cik" type="button">Çık</button>
 <div id="cubuk">
   <button id="geri" type="button">Geri</button>
   <span id="sayac" aria-live="polite">1 / 7</span>
@@ -64,6 +68,7 @@
   geri.onclick = function () { goster(n - 1); };
   ileri.onclick = function () { goster(n + 1); };
   document.getElementById('tam').onclick = tamEkran;
+  document.getElementById('cik').onclick = tamEkran;
   // Ekranın sol üçte biri geri, kalanı ileri; parmakla kaydırma da olur
   sahne.addEventListener('touchstart', function (e) { basX = e.touches[0].clientX; kaydi = false; });
   sahne.addEventListener('touchend', function (e) {
